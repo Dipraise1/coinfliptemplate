@@ -257,16 +257,16 @@ function Planet() {
 // ─── Platform glow ring ───────────────────────────────────────────────────────
 function PlatformRing() {
   return (
-    <motion.div className="absolute -top-3 left-1/2 -translate-x-1/2 w-60 h-6 rounded-full"
+    <motion.div className="absolute -top-3 left-1/2 -translate-x-1/2 w-60 h-5 rounded-full"
       animate={{
         boxShadow: [
-          `0 0 18px 4px ${PURPLE}bb,0 0 45px ${TEAL}44`,
-          `0 0 28px 7px ${TEAL}bb,0 0 58px ${PURPLE}44`,
-          `0 0 18px 4px ${PURPLE}bb,0 0 45px ${TEAL}44`,
-        ], opacity: [0.8, 1, 0.8],
+          `0 0 8px 2px ${PURPLE}66,0 0 18px ${TEAL}22`,
+          `0 0 12px 3px ${TEAL}55,0 0 22px ${PURPLE}22`,
+          `0 0 8px 2px ${PURPLE}66,0 0 18px ${TEAL}22`,
+        ], opacity: [0.65, 0.85, 0.65],
       }}
       transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-      style={{ background: `linear-gradient(180deg,${PURPLE}66 0%,transparent 100%)`, border: `1px solid ${PURPLE}88` }}
+      style={{ background: `linear-gradient(180deg,${PURPLE}33 0%,transparent 100%)`, border: `1px solid ${PURPLE}44` }}
     />
   );
 }
@@ -990,26 +990,71 @@ export default function CoinFlipGame() {
                       </motion.div>
                     </div>
 
-                    {/* Platform */}
+                    {/* Platform — real photo base */}
                     <div className="relative mt-[-10px] flex flex-col items-center">
                       <PlatformRing />
                       <div className="relative overflow-hidden"
                         style={{
-                          width: 'clamp(180px, 60vw, 270px)', height: 56,
-                          borderRadius: '50% 50% 12px 12px / 22px 22px 12px 12px',
-                          backgroundImage: `url(${WOOD_URL})`, backgroundSize: 'cover',
-                          backgroundBlendMode: 'overlay', backgroundColor: '#180838',
-                          border: `1px solid ${PURPLE}55`,
-                          boxShadow: `0 14px 40px rgba(0,0,0,0.88),inset 0 1px 0 rgba(255,255,255,0.11),0 0 28px ${PURPLE}33`,
+                          width: 'clamp(180px, 60vw, 270px)', height: 54,
+                          borderRadius: '50% 50% 8px 8px / 18px 18px 8px 8px',
+                          border: '1.5px solid rgba(160,90,30,0.7)',
+                          boxShadow: [
+                            'inset 0 2px 0 rgba(255,230,150,0.22)',
+                            'inset 0 -3px 6px rgba(0,0,0,0.55)',
+                            '0 8px 24px rgba(0,0,0,0.7)',
+                            `0 0 8px ${PURPLE}18`,
+                          ].join(','),
                         }}>
-                        <div className="absolute inset-0 opacity-[0.12] pointer-events-none"
-                          style={{ backgroundImage: 'repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(153,69,255,0.45) 2px,rgba(153,69,255,0.45) 3px)' }} />
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[2px] rounded-full"
-                          style={{ width: 160, background: `linear-gradient(90deg,transparent,${PURPLE}cc,${TEAL}99,transparent)` }} />
-                        {[{ left: 16, color: PURPLE }, { right: 16, color: TEAL }].map((dot, i) => (
-                          <motion.div key={i} className="absolute top-1/2 w-2.5 h-2.5 rounded-full -translate-y-1/2"
-                            style={{ ...(dot.left !== undefined ? { left: dot.left } : { right: (dot as any).right }), background: dot.color, boxShadow: `0 0 10px ${dot.color}` }}
-                            animate={{ opacity: [0.7, 1, 0.7] }}
+                        {/* Cartoon wood SVG bar */}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 600 80"
+                          preserveAspectRatio="none"
+                          className="absolute inset-0 w-full h-full pointer-events-none select-none"
+                        >
+                          <defs>
+                            <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%"   stopColor="#E8A06A"/>
+                              <stop offset="22%"  stopColor="#C47235"/>
+                              <stop offset="58%"  stopColor="#9A4E20"/>
+                              <stop offset="85%"  stopColor="#6F330F"/>
+                              <stop offset="100%" stopColor="#4A1F05"/>
+                            </linearGradient>
+                            <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%"   stopColor="rgba(255,235,190,0.52)"/>
+                              <stop offset="40%"  stopColor="rgba(255,210,140,0.18)"/>
+                              <stop offset="100%" stopColor="rgba(0,0,0,0)"/>
+                            </linearGradient>
+                          </defs>
+                          {/* Main plank */}
+                          <rect x="0" y="0" width="600" height="80" rx="6" fill="url(#wg)"/>
+                          {/* Grain lines */}
+                          <path d="M 0 11 Q 150 10 300 12 Q 450 13 600 11"  stroke="rgba(0,0,0,0.14)" strokeWidth="1.5" fill="none"/>
+                          <path d="M 0 21 Q 200 20 400 22 Q 520 23 600 21"  stroke="rgba(0,0,0,0.09)" strokeWidth="1"   fill="none"/>
+                          <path d="M 0 32 Q 120 33 280 31 Q 420 30 600 32"  stroke="rgba(0,0,0,0.18)" strokeWidth="2"   fill="none"/>
+                          <path d="M 0 43 Q 300 42 600 44"                   stroke="rgba(0,0,0,0.10)" strokeWidth="1.5" fill="none"/>
+                          <path d="M 0 54 Q 180 55 380 53 Q 500 52 600 54"  stroke="rgba(0,0,0,0.12)" strokeWidth="1"   fill="none"/>
+                          <path d="M 0 65 Q 260 64 520 66 Q 560 66 600 65"  stroke="rgba(0,0,0,0.08)" strokeWidth="1"   fill="none"/>
+                          {/* Knots */}
+                          <ellipse cx="72"  cy="40" rx="13" ry="10" fill="none" stroke="rgba(0,0,0,0.22)" strokeWidth="2"/>
+                          <ellipse cx="72"  cy="40" rx="6"  ry="5"  fill="rgba(0,0,0,0.14)"/>
+                          <ellipse cx="490" cy="36" rx="10" ry="7"  fill="none" stroke="rgba(0,0,0,0.16)" strokeWidth="1.5"/>
+                          <ellipse cx="490" cy="36" rx="4"  ry="3"  fill="rgba(0,0,0,0.1)"/>
+                          {/* Top bevel highlight */}
+                          <rect x="0" y="0" width="600" height="7" rx="6" fill="rgba(255,235,195,0.42)"/>
+                          {/* Bottom shadow edge */}
+                          <rect x="0" y="73" width="600" height="7" fill="rgba(0,0,0,0.38)"/>
+                          {/* Gradient overlay */}
+                          <rect x="0" y="0" width="600" height="80" rx="6" fill="url(#hl)"/>
+                        </svg>
+                        {/* Faint neon centre line */}
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[1px] rounded-full pointer-events-none"
+                          style={{ width: '55%', background: `linear-gradient(90deg,transparent,${PURPLE}55,${TEAL}33,transparent)` }} />
+                        {/* Blinking indicator dots */}
+                        {[{ left: 14, color: PURPLE }, { right: 14, color: TEAL }].map((dot, i) => (
+                          <motion.div key={i} className="absolute top-1/2 w-2 h-2 rounded-full -translate-y-1/2"
+                            style={{ ...(dot.left !== undefined ? { left: dot.left } : { right: (dot as any).right }), background: dot.color, boxShadow: `0 0 4px ${dot.color}` }}
+                            animate={{ opacity: [0.45, 0.85, 0.45] }}
                             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut', delay: i * 0.9 }}
                           />
                         ))}
